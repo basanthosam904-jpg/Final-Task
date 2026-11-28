@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Final Task</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f9; display: flex; justify-content: center; padding-top: 50px; }
+        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; width: 300px; text-align: center; }
+        input { width: 65%; padding: 8px; }
+        button { padding: 8px 12px; background: #28a745; color: white; border: none; cursor: pointer; }
+        ul { list-style: none; padding: 0; text-align: right; }
+        li { background: #eee; margin: 5px 0; padding: 8px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>قائمة المهام</h2>
+        <input type="text" id="t" placeholder="اكتب مهمة...">
+        <button onclick="add()">إضافة</button>
+        <ul id="list"></ul>
+    </div>
+    <script>
+        function add() {
+            let i = document.getElementById("t");
+            if (!i.value) return;
+            let li = document.createElement("li");
+            li.textContent = i.value;
+            document.getElementById("list").appendChild(li);
+            i.value = "";
+        }
+    </script>
+</body>
+</html>
